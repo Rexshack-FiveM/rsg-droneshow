@@ -29,5 +29,6 @@
  "err_invalid": "Opción no válida",
  "err_text": "El mensaje está vacío o es demasiado largo",
  "err_cooldown": "Espera un momento antes de iniciar otro",
+ "err_light": "Los espectáculos de drones solo pueden hacerse de noche (%s a %s)",
  "err_generic": "Algo salió mal"
 }

@@ -9,8 +9,10 @@ Staff (`rsg.admin` or `rsg.mod`) type `/droneshow`, pick a display, location and
 
 Displays: Classic show, New Year countdown, Hearts, Shapes, or your own message (`|` starts a new line; letters A-Z, numbers and `! ? . - ' &`).
 
+Shows only run when it is dark: 21:00 to 05:00 on the game clock (`Config.Night`). By day the **Start show** button is off, and a show still running at 05:00 ends.
+
 ## Install
-1. Requires rsg-core. Put the folder in your resources and add `ensure rsg-droneshow` to server.cfg after rsg-core.
+1. Requires rsg-core, and rsg-weather for the game clock. Put the folder in your resources and add `ensure rsg-droneshow` to server.cfg after rsg-core.
 2. No database tables and no items.
 3. Check the four locations in game and adjust `coords`, `height` and `heading` in `shared/config.lua`.
 

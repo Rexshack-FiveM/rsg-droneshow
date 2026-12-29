@@ -29,7 +29,8 @@ function render(d) {
     h('label', {}, t('display'), show), textRow,
     h('label', {}, t('location'), location),
     h('label', {}, t('colour'), colour),
-    h('button', { className: 'primary', onclick: () => post('start', { show: show.value, location: location.value, colour: colour.value, text: text.value }) }, t('start')),
+    d.light ? h('div', { className: 'muted' }, d.light) : '',
+    h('button', { className: 'primary', disabled: !!d.light, onclick: () => post('start', { show: show.value, location: location.value, colour: colour.value, text: text.value }) }, t('start')),
     h('button', { className: 'solid', disabled: !d.running, onclick: () => post('stop') }, t('stop'))));
   app.hidden = false;
 }

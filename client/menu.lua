@@ -8,7 +8,12 @@ local function close()
     SendNUIMessage({ action = 'hide' })
 end
 
-local function notify(key, kind) exports['rsg-core']:Notify(L(key), kind) end
+local function message(key)
+    if key == 'err_light' then return L(key, ('%02d:00'):format(Config.Night.From), ('%02d:00'):format(Config.Night.To)) end
+    return L(key)
+end
+
+local function notify(key, kind) exports['rsg-core']:Notify(message(key), kind) end
 
 local function list(source)
     local out = {}
@@ -29,7 +34,8 @@ RegisterCommand(Config.Command, function()
     SetNuiFocus(true, true)
     SetNuiFocusKeepInput(true)   -- push-to-talk keeps working
     SendNUIMessage({ action = 'show', labels = LocaleTable(), shows = list(Config.Shows),
-        locations = list(Config.Locations), colours = colours, running = res.running, max = Config.MaxTextLength })
+        locations = list(Config.Locations), colours = colours, running = res.running,
+        light = not res.dark and message('err_light') or nil, max = Config.MaxTextLength })
     CreateThread(function()
         while isOpen do
             DisableAllControlActions(0)

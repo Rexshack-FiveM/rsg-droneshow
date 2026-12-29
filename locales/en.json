@@ -29,5 +29,6 @@
  "err_invalid": "Invalid choice",
  "err_text": "That message is empty or too long",
  "err_cooldown": "Wait a moment before starting another show",
+ "err_light": "Drone shows can only run when it is dark (%s to %s)",
  "err_generic": "Something went wrong"
 }

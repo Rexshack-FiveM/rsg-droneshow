@@ -29,5 +29,6 @@
  "err_invalid": "Escolha inválida",
  "err_text": "A mensagem está vazia ou longa demais",
  "err_cooldown": "Aguarde antes de iniciar outro show",
+ "err_light": "Shows de drones só podem acontecer quando está escuro (%s às %s)",
  "err_generic": "Algo deu errado"
 }

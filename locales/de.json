@@ -29,5 +29,6 @@
  "err_invalid": "Ungültige Auswahl",
  "err_text": "Die Nachricht ist leer oder zu lang",
  "err_cooldown": "Warte kurz vor der nächsten Show",
+ "err_light": "Drohnenshows sind nur im Dunkeln möglich (%s bis %s)",
  "err_generic": "Etwas ist schiefgelaufen"
 }

@@ -13,14 +13,18 @@ The server holds which show is running and when it started. Each client works ou
 | `Locations` | Ground position, picture height and viewing heading |
 | `Colours`, `Shows` | Colours and displays |
 | `Blip`, `Announce` | Map blip and start message |
+| `Night` | Hours when shows are allowed: `From` (21) to `To` (5). `Enabled = false` allows them all day |
 | `MaxTextLength`, `StartCooldown` | Limits |
+
+## Only when dark (1.1.0)
+The server reads the hour from rsg-weather (`GetTime`) before every start, from the panel and from `StartShow`, and refuses outside `Config.Night`. While a show runs it checks every 2 seconds and ends the show for everyone once it is light, also when an admin changes the time. If rsg-weather is not running there is no shared clock, so shows are allowed at any time. Dark weather by day does not count.
 
 ## Adding a display
 Add an entry to `Config.Shows` with `id`, `label` and `steps`. Shapes: ring, sphere, heart, star, spiral, helix, torus, cube, wave, text. `spin` is degrees per second. Long words are drawn smaller; more than about 10 letters thins the dots, so split text with `|` or raise `Drones`.
 
 ## Server exports
 ```lua
-exports['rsg-droneshow']:StartShow('newyear', 'legion')            -- returns true or false
+exports['rsg-droneshow']:StartShow('newyear', 'legion')            -- returns true or false (false by day)
 exports['rsg-droneshow']:StartShow('custom', 'pier', 'gold', 'HELLO')
 exports['rsg-droneshow']:StopShow()
 ```
@@ -29,7 +33,7 @@ exports['rsg-droneshow']:StopShow()
 Opening, starting and stopping are checked against the ACE permissions on the server. Show, location, colour and text are validated there.
 
 ## Discord log
-Channel `droneshow`, events `start` and `stop`.
+Channel `droneshow`, events `start` and `stop` (also when a show ends because it is light).
 
 ## Check in game
 Location coordinates and headings (text must read the right way round), the drone prop model, and frame rate with your drone count.

@@ -29,5 +29,6 @@
  "err_invalid": "Alegere nevalidă",
  "err_text": "Mesajul este gol sau prea lung",
  "err_cooldown": "Așteaptă puțin înainte de alt spectacol",
+ "err_light": "Spectacolele cu drone sunt posibile doar pe întuneric (%s - %s)",
  "err_generic": "Ceva nu a mers bine"
 }

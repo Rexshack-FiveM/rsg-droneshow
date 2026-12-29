@@ -29,5 +29,6 @@
  "err_invalid": "Ongeldige keuze",
  "err_text": "Het bericht is leeg of te lang",
  "err_cooldown": "Wacht even voor de volgende show",
+ "err_light": "Droneshows kunnen alleen als het donker is (%s tot %s)",
  "err_generic": "Er ging iets mis"
 }

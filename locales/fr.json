@@ -29,5 +29,6 @@
  "err_invalid": "Choix non valide",
  "err_text": "Le message est vide ou trop long",
  "err_cooldown": "Patientez avant de lancer un autre spectacle",
+ "err_light": "Les spectacles de drones n'ont lieu que lorsqu'il fait nuit (%s à %s)",
  "err_generic": "Une erreur est survenue"
 }

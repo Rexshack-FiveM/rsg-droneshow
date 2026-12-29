@@ -18,6 +18,10 @@ Config.Announce = true             -- tell everyone when a show starts
 Config.MaxTextLength = 40          -- custom message, across all lines
 Config.StartCooldown = 10          -- seconds between starts
 
+-- Shows only run when it is dark, by the game clock of rsg-weather (hours 0-23). A show still running
+-- at To is ended. Set Enabled = false to allow shows at any time.
+Config.Night = { Enabled = true, From = 21, To = 5 }
+
 -- coords = the ground under the show, height = centre of the picture above it,
 -- heading = the direction the audience looks when facing the show. Check these in game.
 Config.Locations = {

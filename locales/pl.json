@@ -29,5 +29,6 @@
  "err_invalid": "Nieprawidłowy wybór",
  "err_text": "Wiadomość jest pusta lub za długa",
  "err_cooldown": "Poczekaj chwilę przed kolejnym pokazem",
+ "err_light": "Pokazy dronów są możliwe tylko po zmroku (%s do %s)",
  "err_generic": "Coś poszło nie tak"
 }
