@@ -1,0 +1,24 @@
+# rsg-droneshow
+
+> **For FiveM for GTA V Enhanced only.** Not yet tested in game.
+
+Drone light shows over the city that every player sees at the same time.
+
+## Use
+Staff (`rsg.admin` or `rsg.mod`) type `/droneshow`, pick a display, location and colour, then press **Start show**. **Stop show** ends it for everyone.
+
+Displays: Classic show, New Year countdown, Hearts, Shapes, or your own message (`|` starts a new line; letters A-Z, numbers and `! ? . - ' &`).
+
+## Install
+1. Requires rsg-core. Put the folder in your resources and add `ensure rsg-droneshow` to server.cfg after rsg-core.
+2. No database tables and no items.
+3. Check the four locations in game and adjust `coords`, `height` and `heading` in `shared/config.lua`.
+
+Language: `setr rsg_locale "en"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro). See DOCS.md for details.
+
+## Discord log
+Channel `droneshow`: `set rsg_webhook_droneshow "https://discord.com/api/webhooks/..."`. Logs show starts and stops (`Config.LogStart`, `Config.LogStop`).
+
+## Support
+- https://buymeacoffee.com/rexshack
+- https://rexshack.tebex.store
