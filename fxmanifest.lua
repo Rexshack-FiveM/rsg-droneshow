@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-droneshow'
 author 'RexShack'
-version '1.1.0'
+version '1.1.1'
 repository 'https://github.com/Rexshack-FiveM/rsg-droneshow'
 description 'RSG drone light shows for FiveM for GTA V Enhanced: every player sees the same formations over the city'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/formations.lua' }

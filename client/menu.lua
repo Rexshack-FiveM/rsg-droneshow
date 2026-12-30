@@ -22,9 +22,10 @@ local function list(source)
 end
 
 RegisterCommand(Config.Command, function()
-    if isOpen then return end
+    if isOpen or IsNuiFocused() or IsPauseMenuActive() or IsEntityDead(PlayerPedId()) then return end
     local res = Callback.await('open')
     if not res or not res.ok then return notify(res and res.err or 'err_generic', 'error') end
+    if isOpen or IsNuiFocused() then return end -- used twice, or another page opened, before the server answered
     local colours = {}
     for name in pairs(Config.Colours) do colours[#colours + 1] = name end
     table.sort(colours)
@@ -40,6 +41,7 @@ RegisterCommand(Config.Command, function()
         while isOpen do
             DisableAllControlActions(0)
             EnableControlAction(0, 249, true)   -- push-to-talk
+            if IsEntityDead(PlayerPedId()) then close() end
             Wait(0)
         end
     end)

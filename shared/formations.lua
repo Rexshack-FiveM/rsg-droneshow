@@ -170,7 +170,8 @@ function Formations.Build(step, n, scale)
     -- Exactly n entries. Spare drones wait dark; if there are too many points they are thinned evenly.
     local out, count = {}, #pts
     for i = 1, n do
-        local p, lit = nil, true
+        local p
+        local lit = true
         if count >= n then
             p = pts[floor((i - 1) * count / n) + 1]
         elseif count > 0 then

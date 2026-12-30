@@ -21,6 +21,10 @@ Language: `setr rsg_locale "en"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro). Se
 ## Discord log
 Channel `droneshow`: `set rsg_webhook_droneshow "https://discord.com/api/webhooks/..."`. Logs show starts and stops (`Config.LogStart`, `Config.LogStop`).
 
+## 1.1.1: fixes
+- The drone model is loaded once, not asked for again in every frame, and leaves memory when the show ends or the player is far away.
+- The control panel does not open while the player is down, in the pause menu or using another page, and closes when the player goes down.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

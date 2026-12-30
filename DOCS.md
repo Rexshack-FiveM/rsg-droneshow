@@ -37,3 +37,7 @@ Channel `droneshow`, events `start` and `stop` (also when a show ends because it
 
 ## Check in game
 Location coordinates and headings (text must read the right way round), the drone prop model, and frame rate with your drone count.
+
+## 1.1.1: fixes
+- The drone model is loaded once, not asked for again in every frame, and leaves memory when the show ends or the player is far away.
+- The control panel does not open while the player is down, in the pause menu or using another page, and closes when the player goes down.

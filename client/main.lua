@@ -1,6 +1,8 @@
 local show        -- running show on this client
 local blip
 local props = {}
+local PROP = joaat(Config.Props.Model)
+local requested -- true while this resource holds the drone model
 
 local function find(list, id)
     for _, v in ipairs(list) do if v.id == id then return v end end
@@ -8,6 +10,17 @@ end
 
 local function clearProps()
     for i, obj in pairs(props) do DeleteEntity(obj) props[i] = nil end
+    if requested then SetModelAsNoLongerNeeded(PROP) requested = nil end
+end
+
+-- The drone model, loaded in the background: true once it can be used.
+local function propReady()
+    if HasModelLoaded(PROP) then return true end
+    if requested == nil then
+        requested = IsModelInCdimage(PROP)
+        if requested then RequestModel(PROP) end
+    end
+    return false
 end
 
 local function stop()
@@ -102,7 +115,7 @@ local function frame(t)
     local loc = show.location
     local cx, cy, cz = loc.coords.x, loc.coords.y, loc.coords.z + loc.height
     local cam = GetFinalRenderedCamCoord()
-    local near = Config.Props.Enabled and #(cam - vector3(cx, cy, cz)) < Config.Props.Distance + 80.0
+    local near = Config.Props.Enabled and #(cam - vector3(cx, cy, cz)) < Config.Props.Distance + 80.0 and propReady()
     local size = Config.LightSize
     local now = t
     local used = 0
@@ -148,18 +161,14 @@ local function frame(t)
             used = used + 1
             local obj = props[used]
             if not obj then
-                local model = joaat(Config.Props.Model)
-                if IsModelInCdimage(model) then
-                    RequestModel(model)
-                    if HasModelLoaded(model) then
-                        obj = CreateObjectNoOffset(model, wx, wy, wz - 0.4, false, false, false)
-                        SetEntityCollision(obj, false, false)
-                        FreezeEntityPosition(obj, true)
-                        props[used] = obj
-                    end
+                obj = CreateObjectNoOffset(PROP, wx, wy, wz - 0.4, false, false, false)
+                if obj ~= 0 then
+                    SetEntityCollision(obj, false, false)
+                    FreezeEntityPosition(obj, true)
+                    props[used] = obj
                 end
             end
-            if obj then SetEntityCoordsNoOffset(obj, wx, wy, wz - 0.4, false, false, false) end
+            if obj ~= 0 then SetEntityCoordsNoOffset(obj, wx, wy, wz - 0.4, false, false, false) end
         end
     end
 
