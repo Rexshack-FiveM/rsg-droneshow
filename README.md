@@ -25,6 +25,9 @@ Channel `droneshow`: `set rsg_webhook_droneshow "https://discord.com/api/webhook
 - The drone model is loaded once, not asked for again in every frame, and leaves memory when the show ends or the player is far away.
 - The control panel does not open while the player is down, in the pause menu or using another page, and closes when the player goes down.
 
+## 1.1.2: fixes
+- An unused style is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

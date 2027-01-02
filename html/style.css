@@ -1,4 +1,4 @@
-:root{--accent:#2dd4bf;--bg:#0c1018;--panel:#121826;--line:rgba(148,163,184,.14);--text:#e8edf5;--muted:#8b97ab}
+:root{--accent:#2dd4bf;--bg:#0c1018;--line:rgba(148,163,184,.14);--text:#e8edf5;--muted:#8b97ab}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;font-size:13px;color:var(--text);background:transparent;user-select:none;overflow:hidden}
 [hidden]{display:none!important}
